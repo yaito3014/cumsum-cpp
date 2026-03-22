@@ -1,4 +1,3 @@
-
 add_executable(yk-cumsum-cpp-test source.cpp)
 
 find_package(Boost CONFIG REQUIRED)
