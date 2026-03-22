@@ -7,9 +7,6 @@
 #include <utility>
 #include <vector>
 
-#include <cassert>
-#include <cstddef>
-
 namespace yk {
 
 template<class S, S (*op)(S, S), S (*inv)(S), S (*e)(), class Container = std::vector<S>>
@@ -51,7 +48,7 @@ public:
 
   constexpr void push_back(S&& value) { c.push_back(op(c.back(), std::move(value))); }
 
-  constexpr S get(std::size_t first, std::size_t last) const { return op(inv(c[first]), c[last]); }
+  constexpr S get(size_type first, size_type last) const { return op(inv(c[first]), c[last]); }
 
   constexpr container_type extract() && { return std::move(c); }
 };
