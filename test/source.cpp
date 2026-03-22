@@ -7,15 +7,16 @@
 
 BOOST_AUTO_TEST_SUITE(cumsum)
 
-int add(int a, int b) { return a + b; }
+constexpr int add(int a, int b) { return a + b; }
 
-int minus(int x) { return -x; }
+constexpr int minus(int x) { return -x; }
 
-int zero() { return 0; }
+constexpr int zero() { return 0; }
+
+using CS = yk::cumsum<int, add, minus, zero>;
 
 BOOST_AUTO_TEST_CASE(basic_operation)
 {
-  using CS = yk::cumsum<int, add, minus, zero>;
   {
     CS cs;
     BOOST_TEST(cs.get(0, 0) == 0);
@@ -41,5 +42,11 @@ BOOST_AUTO_TEST_CASE(basic_operation)
     BOOST_TEST((std::move(cs).extract() == std::vector<int>{0, 3, 4, 8}));
   }
 }
+
+#if __cplusplus >= 202003L
+
+static_assert([]() constexpr { return CS{3, 1, 4}.extract() == std::vector{0, 3, 4, 8}; }());
+
+#endif
 
 BOOST_AUTO_TEST_SUITE_END()
