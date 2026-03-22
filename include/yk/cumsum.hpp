@@ -2,6 +2,8 @@
 #define YK_CUMSUM_HPP
 
 #include <type_traits>
+#include <utility>
+#include <vector>
 
 #include <cassert>
 #include <cstddef>
