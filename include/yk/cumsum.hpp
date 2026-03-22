@@ -1,6 +1,8 @@
 #ifndef YK_CUMSUM_HPP
 #define YK_CUMSUM_HPP
 
+#include <initializer_list>
+#include <iterator>
 #include <type_traits>
 #include <utility>
 #include <vector>
@@ -18,20 +20,32 @@ public:
   using const_reference = typename Container::const_reference;
   using size_type = typename Container::size_type;
   using container_type = Container;
+  using iterator = typename Container::iterator;
+  using const_iterator = typename Container::const_iterator;
 
 protected:
   Container c;
+
+  void apply(iterator iter, const_iterator sent)
+  {
+    iterator prev = iter++;
+    for (; iter != sent; ++iter) {
+      *iter = op(*prev, *iter);
+      prev = iter;
+    }
+  }
 
 public:
   constexpr cumsum() : c(1, e()) {}
 
   template<class InputIterator>
-  constexpr cumsum(InputIterator first, InputIterator last) : c(1, e())
+  constexpr cumsum(InputIterator iter, InputIterator sent) : c(1, e())
   {
-    for (; first != last; ++first) {
-      push_back(*first);
-    }
+    c.insert(c.end(), iter, sent);
+    apply(c.begin(), c.cend());
   }
+
+  constexpr cumsum(std::initializer_list<S> il) : cumsum(il.begin(), il.end()) {}
 
   constexpr void push_back(S const& value) { c.push_back(op(c.back(), value)); }
 

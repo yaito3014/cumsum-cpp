@@ -22,10 +22,7 @@ BOOST_AUTO_TEST_CASE(basic_operation)
     BOOST_TEST((std::move(cs).extract() == std::vector<int>{0}));
   }
   {
-    CS cs;
-    cs.push_back(3);
-    cs.push_back(1);
-    cs.push_back(4);
+    CS cs = {3, 1, 4};
 
     BOOST_TEST(cs.get(0, 0) == 0);
     BOOST_TEST(cs.get(0, 1) == 3);
